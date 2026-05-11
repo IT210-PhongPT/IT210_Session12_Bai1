@@ -1,0 +1,57 @@
+PHẦN 1 - PHÂN TÍCH: spring-boot-starter-web là gì?
+-----------------------------------------------------------
+
+1. TẠI SAO GỌI LÀ "STARTER"?
+
+Starter là một dependency đặc biệt của Spring Boot, đóng gói sẵn
+nhiều thư viện liên quan theo chủ đề thành MỘT dependency duy nhất.
+
+Thay vì khai báo từng thư viện thủ công, developer chỉ cần 1 dòng:
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+Spring Boot sẽ tự động kéo về toàn bộ các thư viện cần thiết.
+
+
+2. spring-boot-starter-web GIÚP KHÔNG PHẢI KHAI BÁO NHỮNG GÌ?
+
+Nếu không có Starter, bạn phải tự khai báo tất cả các thư viện sau:
+
+  - spring-webmvc          : Spring MVC Framework, DispatcherServlet
+  - spring-web             : HTTP client, Web utilities
+  - tomcat-embed-core      : Embedded Tomcat Server
+  - tomcat-embed-websocket : WebSocket support
+  - jackson-databind       : JSON serialization/deserialization
+  - jackson-datatype-jdk8  : Hỗ trợ kiểu Java 8 (Optional, v.v.)
+  - jackson-datatype-jsr310: Hỗ trợ Java 8 Date/Time API
+  - spring-boot-starter    : Core Spring Boot (Auto-config, Logging)
+  - spring-boot-starter-logging : SLF4J + Logback
+  - jakarta.validation-api : Bean Validation API
+  - hibernate-validator    : Triển khai Bean Validation
+  - snakeyaml              : Đọc file application.yml
+
+=> Tổng cộng 12+ thư viện, chỉ cần 1 dòng Starter thay thế tất cả.
+
+
+3. LỢI ÍCH CỦA AUTO-CONFIGURATION & EMBEDDED SERVER
+
+- Auto-configuration: Spring Boot tự phát hiện tomcat-embed-core
+  trong classpath và tự khởi động Embedded Tomcat, không cần
+  cài Tomcat rời hay cấu hình web.xml.
+
+- Embedded Server: Ứng dụng đóng gói thành file .jar chạy độc lập
+  bằng lệnh: java -jar hospital-management.jar
+
+- Quản lý phiên bản: Spring Boot BOM đảm bảo tất cả thư viện trong
+  Starter tương thích nhau, tránh xung đột version.
+
+
+4. SO SÁNH: LEGACY vs SPRING BOOT
+
+  Dự án Legacy                    | Spring Boot với Starter
+  --------------------------------|--------------------------------
+  Khai báo 12+ dependency thủ công| 1 dòng starter-web là đủ
+  Cài Tomcat rời, cấu hình web.xml | Embedded Tomcat tự động
+  Xung đột version thư viện       | BOM quản lý version
+  Cấu hình XML phức tạp           | Auto-configuration, zero XML
+  Deploy WAR lên server            | Chạy trực tiếp java -jar
+
